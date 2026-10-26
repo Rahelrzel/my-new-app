@@ -6,7 +6,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Expense Tracker</Text>
-      <Text>Welcome to your dashboard!</Text>
+      <Text>Welcome to your updated Expense Tracker dashboard!</Text>
       <BalanceCard balance={100} />
     </View>
   );
