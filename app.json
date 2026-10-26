@@ -2,6 +2,7 @@
   "expo": {
     "name": "my-new-app",
     "slug": "my-new-app",
+    "scheme": "mynewapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -30,6 +31,16 @@
         "projectId": "3f695957-059f-4233-bbfc-bc27baf191f9"
       }
     },
-    "owner": "rachelswen"
+    "owner": "rachelswen",
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/3f695957-059f-4233-bbfc-bc27baf191f9"
+    }
   }
 }
