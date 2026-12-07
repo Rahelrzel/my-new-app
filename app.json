@@ -32,13 +32,8 @@
       }
     },
     "owner": "rachelswen",
-    "plugins": [
-      "expo-router",
-      "expo-status-bar"
-    ],
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "plugins": ["expo-router", "expo-status-bar"],
+    "runtimeVersion": "1.0.0",
     "updates": {
       "url": "https://u.expo.dev/3f695957-059f-4233-bbfc-bc27baf191f9"
     }
