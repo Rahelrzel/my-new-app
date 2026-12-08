@@ -1,0 +1,57 @@
+name: EAS update
+
+on:
+  push:
+    branches: [staging, main]
+
+env:
+  EAS_SKIP_AUTO_FINGERPRINT: "1"
+  EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+jobs:
+  deploy-preview:
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    concurrency: eas-preview
+    env:
+      EAS_CHANNEL: preview
+      COMMIT_MSG: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - name: Publish update
+        run: |
+          yarn eas update \
+            --channel "$EAS_CHANNEL" \
+            --environment "$EAS_CHANNEL" \
+            --platform android \
+            --message "$(echo "$COMMIT_MSG" | head -n 1)" \
+            --non-interactive
+
+  deploy-production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: eas-production
+    env:
+      EAS_CHANNEL: production
+      COMMIT_MSG: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - name: Publish update
+        run: |
+          yarn eas update \
+            --channel "$EAS_CHANNEL" \
+            --environment "$EAS_CHANNEL" \
+            --platform android \
+            --message "$(echo "$COMMIT_MSG" | head -n 1)" \
+            --non-interactive
