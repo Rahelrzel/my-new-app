@@ -2,8 +2,7 @@ name: EAS update
 
 on:
   push:
-    branches:
-      - main
+    branches: [staging, main]
 
 env:
   EAS_SKIP_AUTO_FINGERPRINT: "1"
