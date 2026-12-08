@@ -9,7 +9,7 @@ export default function ProfileScreen() {
       <Text>Env: {process.env.EXPO_PUBLIC_APP_ENV}</Text>
       <Text>API: {process.env.EXPO_PUBLIC_API_URL}</Text>
       <Text>Version label: A</Text>
-      <Text>this is an update for: {process.env.EXPO_PUBLIC_API_ENV}</Text>
+      <Text>this is an update for: {process.env.EXPO_PUBLIC_APP_ENV}</Text>
     </View>
   );
 }
