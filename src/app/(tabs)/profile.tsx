@@ -8,7 +8,7 @@ export default function ProfileScreen() {
       <Text>Package: {Application.applicationId}</Text>
       <Text>Env: {process.env.EXPO_PUBLIC_APP_ENV}</Text>
       <Text>API: {process.env.EXPO_PUBLIC_API_URL}</Text>
-      <Text>Version label: A</Text>
+      <Text>Version label: P1</Text>
       <Text>this is an update for: {process.env.EXPO_PUBLIC_APP_ENV}</Text>
     </View>
   );
